@@ -9,7 +9,7 @@ use {
 };
 
 #[bench]
-fn bench_extract_memos(b: &mut Bencher) {
+fn bench_extract_memos(b: &mut Bencher) { 
     let mut account_keys: Vec<Pubkey> = (0..64).map(|_| Pubkey::new_unique()).collect();
     account_keys[62] = spl_memo_id_v1();
     account_keys[63] = spl_memo_id_v3();
