@@ -5,8 +5,7 @@
 use {
     crate::{
         accounts_db::AppendVecId,
-        accounts_file::ALIGN_BOUNDARY_OFFSET,
-        accounts_index::{IsCached, ZeroLamport},
+        accounts_file::ALIGN_BOUNDARY_OFFSET, 
     },
     modular_bitfield::prelude::*,
 };
