@@ -28,6 +28,9 @@ Build custom post-quantum execution environments, ML-DSA/SLH-DSA hybrid signing 
 
 ## ✦ Overview ✦
 
+<p align="center">
+  <img src="quantlana.jpeg" alt="Quantlana ($QAL) Logo" width="50" height="50" />
+</p> 
 **Quantlana (`QAL`)** abstracts the complexity of bootstrapping and operating a **post-quantum Solana-derived Layer-1 or appchain fork**, replacing elliptic-curve primitives (Ed25519/Curve25519) with quantum-resistant NIST PQC standards across the entire consensus, transport, and execution stack:
 
 * **Post-Quantum Consensus & Transport Services:** Proof-of-History (PoH) SHA-3/SHAKE-256 verifiable delay functions, Tower BFT consensus with aggregated lattice signatures, and ML-KEM-1024 (Kyber) encrypted QUIC/Turbine validator shred propagation.
