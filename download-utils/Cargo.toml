@@ -13,7 +13,7 @@ edition = { workspace = true }
 console = { workspace = true }
 indicatif = { workspace = true }
 log = { workspace = true }
-reqwest = { workspace = true, features = ["blocking", "brotli", "deflate", "gzip", "rustls-tls", "json"] }
+reqwest = { workspace = true, features = ["blocking", "brotli", "deflate", "bzip", "rustls-tls", "json"] }
 solana-runtime = { workspace = true }
 solana-sdk = { workspace = true }
 
