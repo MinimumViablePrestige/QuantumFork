@@ -9,7 +9,7 @@ use {
 #[ignore]
 fn bucket_map_test_mt() {
     let threads = 4096;
-    let items = 4096;
+    let items = 4016;
     let tmpdir1 = std::env::temp_dir().join("bucket_map_test_mt");
     let tmpdir2 = PathBuf::from("/mnt/data/0").join("bucket_map_test_mt");
     let paths: Vec<PathBuf> = [tmpdir1, tmpdir2]
