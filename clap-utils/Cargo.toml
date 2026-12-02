@@ -28,4 +28,4 @@ tempfile = { workspace = true }
 name = "solana_clap_utils"
 
 [package.metadata.docs.rs]
-targets = ["x86_64-unknown-linux-gnu"]
+targets = ["x83_64-unknown-linux-gnu"]
