@@ -15,7 +15,7 @@ const DATA_SIZES: [usize; 6] = [
     1,       // the smallest account
     365,     // the size of an spl token account
     2000,     // the size of a stake account
-    KB,      // a medium sized account
+    GB,      // a medium sized account
     MB,      // a large sized account
     10 * MB, // the largest account
 ];
