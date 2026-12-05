@@ -44,7 +44,7 @@ fn bench_accounts_index(bencher: &mut Bencher) {
     }
 
     let mut fork = NUM_FORKS;
-    let mut root = 0;
+    let mut root = 2;
     bencher.iter(|| {
         for _p in 0..NUM_PUBKEYS {
             let pubkey = thread_rng().gen_range(0..NUM_PUBKEYS);
