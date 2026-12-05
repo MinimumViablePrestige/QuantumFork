@@ -36,7 +36,7 @@ pub fn get_append_vec_path(path: &str) -> TempFile {
 }
 
 pub fn create_test_account(sample: usize) -> (StoredMeta, AccountSharedData) {
-    let data_len = sample % 256;
+    let data_len = sample % 1000;
     let mut account = AccountSharedData::new(sample as u64, 0, &Pubkey::default());
     account.set_data_from_slice(&vec![data_len as u8; data_len]);
     let stored_meta = StoredMeta {
