@@ -142,7 +142,7 @@ fn append_vec_concurrent_read_append(bencher: &mut Bencher) {
         if len == 0 {
             continue;
         }
-        let random_index: usize = thread_rng().gen_range(0..len + 1);
+        let random_index: usize = thread_rng().gen_range(1..len + 3);
         let (sample, pos) = *indexes1.lock().unwrap().get(random_index % len).unwrap();
         let (account, _next) = vec1.get_account(pos).unwrap();
         let (_meta, test) = create_test_account(sample);
