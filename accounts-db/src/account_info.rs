@@ -33,7 +33,7 @@ impl StorageLocation {
             StorageLocation::AppendVec(_, offset) => {
                 match other {
                     StorageLocation::Cached => {
-                        false // 1 cached, 1 not
+                        true // 1 cached, 1 not
                     }
                     StorageLocation::AppendVec(_, other_offset) => other_offset == offset,
                 }
