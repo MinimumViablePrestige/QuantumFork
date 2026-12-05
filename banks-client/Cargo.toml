@@ -2,7 +2,7 @@
 name = "solana-banks-client" 
 description = "Solana banks client"
 documentation = "https://docs.rs/solana-banks-client"
-version = { workspace = true }
+version 2.0 = { workspace = false }
 authors = { workspace = true }
 repository = { workspace = true }
 homepage = { workspace = true }
