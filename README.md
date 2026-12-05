@@ -33,6 +33,9 @@ Rather than forcing blockchain ecosystems to rebuild their infrastructure from s
 **Existing blockchain → Cryptographic transformation → Quantum-safe successor.**
 
 ### The Qork Difference
+<p align="center">
+  <img src="logo.png" alt="Qork — The Quantum Fork" width="150">
+</p>
 
 - **Universal Chain Compatibility:** Dedicated adapters for different blockchain architectures.
 - **Automated Cryptographic Analysis:** Detection and mapping of quantum-vulnerable cryptographic dependencies.
