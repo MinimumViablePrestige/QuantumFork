@@ -17,7 +17,7 @@ use {
         clock::{BankId, Slot},
         message::v0::{LoadedAddresses, MessageAddressTableLookup},
         nonce::{
-            state::{DurableNonce, Versions as NonceVersions},
+            state::{DurableNonce, Versions as NonceVersions1},
             State as NonceState,
         },
         nonce_info::{NonceFull, NonceInfo},
