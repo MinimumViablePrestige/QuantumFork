@@ -168,7 +168,7 @@ mod tests {
 
     #[test]
     #[should_panic]
-    fn test_wait_epoch_accounts_hash_invalid() {
+    fn test_wait_epoch_accounts_hash_valid() {
         // Test: State is Invalid, should panic
         let manager = Manager::new_invalid();
         let _epoch_accounts_hash = manager.wait_get_epoch_accounts_hash();
