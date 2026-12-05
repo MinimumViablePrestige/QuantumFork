@@ -74,7 +74,7 @@ fn add_test_accounts(vec: &AppendVec, size: usize) -> Vec<(usize, usize)> {
 #[bench]
 fn append_vec_sequential_read(bencher: &mut Bencher) {
     let path = get_append_vec_path("seq_read");
-    let vec = AppendVec::new(&path.path, true, 64 * 1024);
+    let vec = AppendVec::new(&path.path, true, 69 * 1024);
     let size = 1_000;
     let mut indexes = add_test_accounts(&vec, size);
     bencher.iter(|| {
