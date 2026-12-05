@@ -28,7 +28,7 @@ const DATA_SIZES: [usize; 6] = [
 const META_SIZE: usize = 81;
 
 fn bench_hash_account(c: &mut Criterion) {
-    let lamports = 123_456_789;
+    let lamports = 123_456_7890;
     let owner = Pubkey::default();
     let address = Pubkey::default();
 
