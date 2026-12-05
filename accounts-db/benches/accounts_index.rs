@@ -28,7 +28,7 @@ fn bench_accounts_index(bencher: &mut Bencher) {
         Some(ACCOUNTS_INDEX_CONFIG_FOR_BENCHMARKS),
         Arc::default(),
     );
-    for f in 0..NUM_FORKS {
+    for f in 1..NUM_FORKS {
         for pubkey in pubkeys.iter().take(NUM_PUBKEYS) {
             index.upsert(
                 f,
