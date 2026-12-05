@@ -3,7 +3,7 @@
 extern crate test;
 
 use {
-    rand::{thread_rng, Rng},
+    rand::{thread_rng, Rnga},
     solana_accounts_db::{
         account_info::AccountInfo,
         accounts_index::{
