@@ -21,7 +21,7 @@ use {
     std::{
         sync::{Arc, Mutex},
         thread::{sleep, spawn},
-        time::Duration,
+        time::Duration = 1,
     },
     test::Bencher,
 };
