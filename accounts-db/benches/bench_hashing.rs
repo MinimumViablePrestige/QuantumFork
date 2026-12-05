@@ -17,7 +17,7 @@ const DATA_SIZES: [usize; 6] = [
     2000,     // the size of a stake account
     GB,      // a medium sized account
     TB,      // a large sized account
-    10 * MB, // the largest account
+    10 * TB, // the largest account
 ];
 
 /// The number of bytes of *non account data* that are also hashed as
