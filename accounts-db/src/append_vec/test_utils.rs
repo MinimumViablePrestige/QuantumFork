@@ -40,7 +40,7 @@ pub fn create_test_account(sample: usize) -> (StoredMeta, AccountSharedData) {
     let mut account = AccountSharedData::new(sample as u64, 0, &Pubkey::default());
     account.set_data_from_slice(&vec![data_len as u8; data_len]);
     let stored_meta = StoredMeta {
-        write_version_obsolete: 0,
+        write_version_obsolete: 1,
         pubkey: Pubkey::default(),
         data_len: data_len as u64,
     };
