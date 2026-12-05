@@ -1,187 +1,480 @@
-<div align="center">
 
-# Quantlana (QAL)
-
-### *A Post-Quantum Solana Fork Framework & Lattice-Hardened L1 Execution Engine for Node.js*
-
-<p>
-  <img src="https://img.shields.io/badge/REPOSITORY-QUANTLANA-6f42c1?style=for-the-badge" alt="Repository" />
-  <img src="https://img.shields.io/badge/TICKER-%24QAL-10b981?style=for-the-badge" alt="Ticker QAL" />
-  <img src="https://img.shields.io/badge/DEVELOPER-GRYPHON--EDM-d63384?style=for-the-badge" alt="Developer" />
-</p>
-<p>
-  <img src="https://img.shields.io/badge/CRYPTOGRAPHY-POST--QUANTUM%20(ML--DSA%20%2F%20SLH--DSA)-6f42c1?style=for-the-badge" alt="Post-Quantum" />
-  <img src="https://img.shields.io/badge/RUNTIME-NODE.JS%20%2F%20SBF--PQ%20VM-5bc0de?style=for-the-badge" alt="Node.js" />
-</p>
-<p>
-  <img src="https://img.shields.io/badge/AI-AUTONOMOUS%20AGENT%20INFRASTRUCTURE-5cb85c?style=for-the-badge" alt="AI" />
-  <img src="https://img.shields.io/badge/MODULAR-ONCHAIN%20PRIMITIVES-f0ad4e?style=for-the-badge" alt="Modular" />
-</p>
-
-**Quantlana (`QAL`)** is a Node.js framework and post-quantum Solana fork architecture engineered for **NIST-compliant lattice-based cryptography**, **quantum-resistant state transitions**, **agent-driven chain infrastructure**, and **high-throughput onchain applications**.
-
-Build custom post-quantum execution environments, ML-DSA/SLH-DSA hybrid signing pipelines, verifiable autonomous agents, validator-aware RPC services, and deterministic onchain workflows powered by **`QAL`** on top of a modified Sealevel/PoH architecture — designed for cryptographic agility, horizontal orchestration, and sub-second finality.
-
-</div>
-
----
-
-## ✦ Overview ✦
+# ⚛️ QORK
+### THE QUANTUM FORK
+#### Universal Post-Quantum Blockchain Forking Infrastructure
 
 <p align="center">
-  <img src="quantlana.jpeg" alt="Quantlana ($QAL) Logo" width="50" height="50" />
-</p> 
-**Quantlana (`QAL`)** abstracts the complexity of bootstrapping and operating a **post-quantum Solana-derived Layer-1 or appchain fork**, replacing elliptic-curve primitives (Ed25519/Curve25519) with quantum-resistant NIST PQC standards across the entire consensus, transport, and execution stack:
+  <img src="https://img.shields.io/badge/ENGINE-QUANTUM--FORK-8A2BE2?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/CRYPTOGRAPHY-POST--QUANTUM-00C2FF?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/ARCHITECTURE-MULTI--CHAIN-00D68F?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/PROTOCOL-UNIVERSAL-black?style=for-the-badge"/>
+</p>
 
-* **Post-Quantum Consensus & Transport Services:** Proof-of-History (PoH) SHA-3/SHAKE-256 verifiable delay functions, Tower BFT consensus with aggregated lattice signatures, and ML-KEM-1024 (Kyber) encrypted QUIC/Turbine validator shred propagation.
-* **Validator & RPC Tooling:** High-throughput JSON-RPC 2.0 / gRPC Yellowstone-compatible Geyser plugins, deterministic ledger replay engines, and local multi-node testnet orchestrators.
-* **PQC Wallet & Hybrid Signing Infrastructure:** Hardware-enclave and KMS-backed key management supporting **ML-DSA-65 (CRYSTALS-Dilithium)**, **SLH-DSA (SPHINCS+)**, and dual-signature Ed25519+ML-DSA migration accounts.
-* **Quantum-Hardened Token & Asset Primitives:** Native **`QAL`** gas/staking mechanics, SPL-compatible token extensions (`QuantToken-2026`), zero-knowledge STARK-based confidential transfers, and lattice-authenticated state compression.
-* **Governance & Multisig Treasury Workflows:** Threshold lattice-signature (`t-of-n` FROST-Dilithium) programmatic `QAL` treasuries, timelocked protocol upgrades, and onchain quadratic voting.
-* **Autonomous Onchain AI Agents:** Cryptographically attested agent runtimes capable of deterministic state inference, intent-based transaction synthesis, and bounded session-key execution.
-
-The framework is engineered for protocol researchers, security architects, and systems teams building **quantum-safe execution models**, **autonomous onchain systems**, and **custom Sealevel infrastructure** without rewriting the core developer toolchain from scratch.
-
----
-
-## ✦ Cryptographic & Architectural Specifications ✦
-
-Quantlana eliminates Shor’s and Grover’s algorithm attack surfaces by upgrading Solana's core cryptographic primitives while preserving parallel transaction scheduling via **Sealevel**:
-
-| Subsystem | Legacy Solana Primitive | Quantlana (`QAL`) Post-Quantum Primitive | Security Level / Standard |
-| :--- | :--- | :--- | :--- |
-| **Account & Tx Signatures** | Ed25519 (64B sig / 32B pubkey) | **ML-DSA-65** (Dilithium3) / **SLH-DSA-SHAKE-128f** | NIST FIPS 204 / FIPS 205 (Level 3) |
-| **Validator Key Exchange / QUIC** | X25519 + TLS 1.3 | **ML-KEM-1024** (Kyber) + X25519 Hybrid TLS | NIST FIPS 203 (256-bit PQ) |
-| **Proof-of-History (PoH) VDF** | Sequential SHA-256 | **Parallelized SHAKE-256 / Poseidon2 Sponge** | 128-bit Quantum Collision Resistance |
-| **Address Derivation (PDA)** | SHA-256 off-curve check | **Domain-Separated SHA3-256 / BLAKE3-XOF** | Collision-Free 32-Byte Address Space |
-| **Zero-Knowledge Proofs** | Groth16 / BN254 Pairing | **FRI-Based zk-STARKs** (No Trusted Setup) | Plausibly Post-Quantum Sound |
-| **Execution VM** | Solana BPF (sBPF) | **qBPF (Quantum-Extended eBPF)** w/ Native NTT Syscalls | Hardware-Accelerated Lattice Ops |
-| **Native Gas & Staking Asset** | SOL (`10^9` Lamports) | **`QAL`** (`10^9` Quants) w/ PQC Slashing Proofs | Lattice-Signed Stake Delegation |
-
-### Key Technical Innovations
-
-1. **Witness-Segregated Transaction Framing (`QTx-v2`)**
-   Because ML-DSA-65 public keys (`1,952 bytes`) and signatures (`3,309 bytes`) exceed legacy 1,232-byte IPv6 MTU packet bounds, Quantlana introduces **Witness-Segregated Turbine Shreds**. Signatures are stripped from the hot-path Sealevel account-locking header, verified asynchronously across GPU-accelerated Number Theoretic Transform (NTT) worker pools, and committed via Merkle-root witness commitments.
-2. **Cryptographic Agility & Dual-Key Account Abstraction**
-   Native accounts support pluggable signature verifiers (`VerifierID`), enabling seamless migration from legacy Ed25519 wallets to hybrid `Ed25519 + ML-DSA-65` and pure post-quantum `QAL` accounts without address rotation.
-3. **Native `qBPF` Lattice Precompiles**
-   Custom VM syscalls (`sol_ml_dsa_verify`, `sol_ml_kem_decaps`, `sol_ntt_mul_mod`, `sol_shake256`) execute polynomial ring arithmetic in $\mathbb{Z}_q[X]/(X^{256}+1)$ at near-native C++/Rust speed via Node.js N-API bindings.
+<p align="center">
+  <b>Every Blockchain. A Quantum-Safe Successor.</b>
+  <br/>
+  Fork the past. Secure the future.
+</p>
 
 ---
 
-## ✦ System Architecture ✦
+## ◈ What Is Qork?
+
+**Qork (The Quantum Fork)** is a universal post-quantum blockchain transformation platform that converts existing cryptocurrency networks into quantum-resistant successor blockchains.
+
+Powered by an automated blockchain analysis, protocol transformation, and cryptographic replacement engine, Qork enables developers and blockchain ecosystems to fork existing networks while preserving their underlying architecture, economic properties, and historical state.
+
+Bitcoin, Ethereum, Solana, Litecoin, Dogecoin, Monero, and other blockchain networks can be processed through Qork's modular chain-adapter infrastructure.
+
+Qork identifies vulnerable cryptographic dependencies, replaces classical signature systems with post-quantum alternatives, reconstructs blockchain state, generates successor-chain configurations, and provides the infrastructure required to operate the resulting network.
+
+Rather than forcing blockchain ecosystems to rebuild their infrastructure from scratch, Qork provides a unified transformation pipeline.
+
+**Existing blockchain → Cryptographic transformation → Quantum-safe successor.**
+
+### The Qork Difference
+
+- **Universal Chain Compatibility:** Dedicated adapters for different blockchain architectures.
+- **Automated Cryptographic Analysis:** Detection and mapping of quantum-vulnerable cryptographic dependencies.
+- **Post-Quantum Integration:** Integration of NIST-standardized post-quantum cryptographic algorithms.
+- **State Preservation:** Reconstruction and verification of existing blockchain state.
+- **Wallet Migration:** Infrastructure for transitioning legacy ownership credentials into post-quantum key systems.
+- **Independent Successor Networks:** Generate separately operating quantum-resistant blockchain networks.
+
+---
+
+## ⚛️ The Quantum Vulnerability Problem
+
+The security architecture of modern cryptocurrency networks relies heavily on classical cryptographic assumptions.
+
+Quantum algorithms introduce a fundamentally different threat model.
+
+Shor's algorithm can theoretically break widely used public-key cryptographic systems, including elliptic-curve cryptography and RSA, given a sufficiently capable fault-tolerant quantum computer.
+
+Grover's algorithm introduces a quadratic speedup against unstructured search, affecting the security margins of cryptographic hash functions.
+
+Qork addresses these vulnerabilities at the protocol level.
+
+| Legacy Technology | Quantum Exposure | Qork Integration |
+|---|---|---|
+| ECDSA | Shor's algorithm | ML-DSA / SLH-DSA |
+| Ed25519 | Shor's algorithm | Post-quantum signatures |
+| secp256k1 | Shor's algorithm | Post-quantum signatures |
+| RSA | Shor's algorithm | Post-quantum alternatives |
+| SHA-256 | Grover security-margin reduction | Hash security analysis |
+| Keccak-256 | Grover security-margin reduction | Hash security analysis |
+| Classical ECDH | Shor's algorithm | ML-KEM |
+
+Qork evaluates the entire cryptographic dependency structure rather than simply replacing one signature algorithm and declaring the resulting blockchain secure.
+
+---
+
+## 🧬 Qork Architecture
+
+Qork operates through a modular transformation architecture consisting of six primary engines.
+
+<pre>
+                 ┌─────────────────────────┐
+                 │       SOURCE CHAIN      │
+                 │                         │
+                 │ BTC / ETH / SOL / LTC   │
+                 │ DOGE / XMR / OTHER      │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │    QORK CHAIN SCANNER   │
+                 │                         │
+                 │ Protocol Identification│
+                 │ Cryptographic Analysis │
+                 │ Dependency Extraction  │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │   QORK FORK ENGINE      │
+                 │                         │
+                 │ Protocol Transformation│
+                 │ Consensus Adaptation   │
+                 │ Codebase Integration   │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │  QORK PQC ENGINE        │
+                 │                         │
+                 │ ML-DSA / SLH-DSA        │
+                 │ ML-KEM Integration     │
+                 │ PQ Key Infrastructure  │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │ QORK STATE ENGINE       │
+                 │                         │
+                 │ Blockchain Snapshot    │
+                 │ State Reconstruction   │
+                 │ Integrity Verification │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │ QORK VALIDATION ENGINE  │
+                 │                         │
+                 │ Consensus Verification │
+                 │ Transaction Validation│
+                 │ Cryptographic Testing │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                 ┌─────────────────────────┐
+                 │ QUANTUM-SAFE SUCCESSOR  │
+                 │                         │
+                 │ Independent Blockchain │
+                 │ PQ Cryptography        │
+                 │ Preserved Chain State   │
+                 │ Updated Wallet System   │
+                 └─────────────────────────┘
+</pre>
+
+---
+
+## ⚙️ Core Modules
+
+### 01. Qork Chain Scanner
+
+The Chain Scanner performs comprehensive protocol discovery and cryptographic dependency analysis.
+
+It identifies:
+
+- Consensus algorithms.
+- Digital signature implementations.
+- Public-key cryptography.
+- Hashing functions.
+- Address derivation mechanisms.
+- Transaction authorization systems.
+- Wallet dependencies.
+- Smart contract execution environments.
+- Validator authentication systems.
+- Network security dependencies.
+
+The scanner generates a cryptographic dependency map identifying which components require replacement, modification, or additional security analysis.
+
+### 02. Qork Fork Engine
+
+The central blockchain transformation engine.
+
+The Fork Engine processes existing blockchain implementations through protocol-specific adapters, transforming their cryptographic infrastructure while maintaining compatibility with their underlying architecture wherever technically possible.
+
+Capabilities:
+
+- Protocol extraction and analysis.
+- Source-code transformation.
+- Cryptographic primitive replacement.
+- Transaction format adaptation.
+- Consensus compatibility.
+- Address-system reconstruction.
+- Network configuration generation.
+- Successor-chain initialization.
+
+Each blockchain is handled through a dedicated adapter rather than a universal transformation that assumes every network operates identically.
+
+### 03. Qork PQC Engine
+
+The cryptographic foundation of Qork.
+
+The PQC Engine integrates standardized post-quantum cryptographic algorithms into blockchain transaction and authentication systems.
+
+| Algorithm | Standard | Function |
+|---|---|---|
+| ML-DSA | FIPS 204 | Post-quantum digital signatures |
+| SLH-DSA | FIPS 205 | Stateless hash-based signatures |
+| ML-KEM | FIPS 203 | Post-quantum key encapsulation |
+| SHA-3 | FIPS 202 | Cryptographic hashing |
+| SHAKE256 | FIPS 202 | Extendable-output cryptographic function |
+
+The engine supports modular cryptographic integration, signature verification, post-quantum key generation, and hybrid cryptographic configurations.
+
+### 04. Qork State Engine
+
+The State Engine handles historical blockchain preservation and successor-network initialization.
+
+It processes:
+
+- UTXO databases.
+- Account balances.
+- Smart contract storage.
+- Token ownership records.
+- Staking and validator information.
+- Nonce and account state.
+- Historical transaction references.
+- Consensus-critical metadata.
+
+State extraction and reconstruction are validated through deterministic serialization and cryptographic state commitments.
+
+The result is a verified successor-chain state derived from the source blockchain.
+
+### 05. Qork Wallet Engine
+
+Qork provides the infrastructure necessary to migrate from legacy cryptographic ownership systems to post-quantum wallet architecture.
+
+Features include:
+
+- Post-quantum key generation.
+- New address derivation.
+- Migration authorization.
+- Ownership verification.
+- Hybrid signature support.
+- Legacy wallet compatibility.
+- Secure key management.
+- Migration transaction generation.
+
+Legacy private keys are not treated as quantum-resistant credentials. Asset migration requires appropriate ownership authentication and protocol-specific transition rules.
+
+### 06. Qork Validation Engine
+
+Every generated successor network passes through a validation pipeline.
+
+Validation includes:
+
+- Cryptographic signature verification.
+- Transaction execution testing.
+- Consensus compatibility.
+- State-root comparison.
+- Deterministic genesis verification.
+- Replay protection.
+- Network interoperability.
+- Protocol differential testing.
+- Fuzz testing.
+- Security regression testing.
+
+A successor chain is not considered production-ready merely because its cryptographic algorithms have been replaced.
+
+---
+
+## 🌐 Multi-Chain Compatibility
+
+Qork's adapter architecture supports blockchain-specific transformation workflows.
+
+| Network | Protocol Architecture | Transformation Scope |
+|---|---|---|
+| Bitcoin | UTXO / Proof-of-Work | Signatures, scripts, wallets, addresses |
+| Ethereum | Account / EVM | Signatures, accounts, transaction authorization |
+| Solana | Account / Proof-of-Stake | Signatures, validators, account infrastructure |
+| Litecoin | UTXO / Scrypt PoW | Signatures, addresses, transaction authorization |
+| Dogecoin | UTXO / Scrypt PoW | Signatures, addresses, transaction authorization |
+| Monero | Privacy / Proof-of-Work | Ring signatures, stealth addresses, key systems |
+| XRP Ledger | Account / Federated Consensus | Signatures, accounts, consensus authentication |
+| Cardano | eUTXO / Proof-of-Stake | Keys, addresses, staking infrastructure |
+| Avalanche | Multi-chain / Proof-of-Stake | Accounts, validators, consensus dependencies |
+
+Qork uses dedicated chain adapters to account for the differences between network architectures.
+
+Compatibility is implemented and validated on a per-network basis.
+
+---
+
+## 🔐 Wallet Migration & Ownership Continuity
+
+Cryptographic migration is one of the most important parts of blockchain transformation.
+
+Qork separates historical ownership records from future cryptographic authorization.
+
+The migration process establishes new post-quantum credentials while preserving the relationship between the source network and its successor.
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                        QUANTLANA NODE.JS SDK & AGENT LAYER                   │
-│  ┌─────────────────────┐  ┌──────────────────────┐  ┌─────────────────────┐  │
-│  │  @quantlana/web3-pq │  │ @quantlana/agent-kit │  │ @quantlana/wallet   │  │
-│  │  (QTx-v2 Builder)   │  │ (Intent & Inference) │  │ (ML-DSA / SLH-DSA)  │  │
-│  └──────────┬──────────┘  └──────────┬───────────┘  └──────────┬──────────┘  │
-└─────────────┼────────────────────────┼─────────────────────────┼─────────────┘
-              │                        │                         │
-              ▼                        ▼                         ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                 POST-QUANTUM RPC & GEYSER STREAMING GATEWAY                  │
-│          ML-KEM-1024 Hybrid QUIC  │  gRPC State Diffs  │  Witness Cache      │
-└──────────────────────────────────────┬───────────────────────────────────────┘
-                                       │
-                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                   QUANTLANA (QAL) VALIDATOR & qBPF RUNTIME                  │
-│  ┌──────────────────────┐  ┌─────────────────────┐  ┌─────────────────────┐  │
-│  │   SHAKE-256 PoH &    │  │   GPU NTT Lattice   │  │  Sealevel Parallel  │  │
-│  │  Tower BFT Consensus │  │ Signature Verifier  │  │  qBPF Execution VM  │  │
-│  └──────────────────────┘  └─────────────────────┘  └─────────────────────┘  │
-└──────────────────────────────────────────────────────────────────────────────┘
+LEGACY BLOCKCHAIN WALLET
+          |
+          ▼
+OWNERSHIP AUTHENTICATION
+          |
+          ▼
+POST-QUANTUM KEY GENERATION
+          |
+          ▼
+MIGRATION AUTHORIZATION
+          |
+          ▼
+NEW PQ ADDRESS GENERATION
+          |
+          ▼
+SUCCESSOR-CHAIN ASSET MIGRATION
+          |
+          ▼
+QUANTUM-RESISTANT OWNERSHIP
+```
+
+Migration mechanisms account for:
+
+- Exposed versus unexposed public keys.
+- Legacy signature vulnerabilities.
+- Ownership proof requirements.
+- Replay protection.
+- Migration authorization.
+- Recovery mechanisms.
+- Transition deadlines.
+- Network-specific governance.
+
+Qork does not assume that historical signatures become secure through a fork. New ownership credentials must be authenticated using an appropriate migration mechanism.
+
+---
+
+## 🧠 Advanced Qork Technologies
+
+**Cryptographic Dependency Mapping**
+
+Builds a graph of every cryptographic dependency across a blockchain's protocol, wallet, transaction, and network infrastructure.
+
+**Automated Fork Orchestration**
+
+Coordinates the chain scanning, protocol transformation, state extraction, cryptographic integration, and validation processes.
+
+**Deterministic Genesis Generation**
+
+Generates reproducible successor-chain genesis configurations from verified source-chain snapshots.
+
+**Hybrid Cryptographic Transition**
+
+Supports transitional configurations combining classical and post-quantum authorization.
+
+**Quantum Readiness Analysis**
+
+Evaluates the cryptographic exposure and migration complexity of a blockchain.
+
+**Cross-Chain Migration Infrastructure**
+
+Standardizes transformation workflows across different blockchain execution and consensus architectures.
+
+---
+
+## 📊 Quantum Readiness Assessment
+
+Qork evaluates blockchain security across multiple dimensions.
+
+| Assessment Category | Evaluation |
+|---|---|
+| Signature Security | Classical public-key exposure |
+| Key Infrastructure | Key generation and derivation |
+| Hash Security | Quantum security margins |
+| Transaction Security | Authorization and replay protection |
+| Consensus Security | Validator and mining dependencies |
+| Wallet Security | Key storage and migration |
+| Network Security | Authentication and communication |
+| Migration Complexity | State and ownership transition |
+
+Each assessment produces a structured technical report identifying vulnerable components, required modifications, and migration requirements.
+
+---
+
+## 🏗️ Repository Architecture
+
+```text
+qork/
+│
+├── engine/
+│   ├── scanner/
+│   ├── fork/
+│   ├── protocol/
+│   ├── consensus/
+│   ├── state/
+│   └── orchestration/
+│
+├── adapters/
+│   ├── bitcoin/
+│   ├── ethereum/
+│   ├── solana/
+│   ├── litecoin/
+│   ├── dogecoin/
+│   ├── monero/
+│   └── generic/
+│
+├── pqc/
+│   ├── ml-dsa/
+│   ├── slh-dsa/
+│   ├── ml-kem/
+│   ├── key-generation/
+│   ├── signatures/
+│   └── verification/
+│
+├── wallet/
+│   ├── migration/
+│   ├── key-management/
+│   ├── address/
+│   └── authorization/
+│
+├── network/
+│   ├── p2p/
+│   ├── rpc/
+│   ├── bootstrap/
+│   └── genesis/
+│
+├── validation/
+│   ├── cryptographic/
+│   ├── consensus/
+│   ├── state-integrity/
+│   ├── fuzzing/
+│   └── compatibility/
+│
+├── tests/
+│
+├── docs/
+│
+└── README.md
 ```
 
 ---
 
-## ✦ Quickstart & Installation ✦
+## 🗺️ Development Roadmap
 
-### Prerequisites
-* **Node.js** `>= 20.11.0` (with `--experimental-wasm-simd` enabled for fallback NTT math)
-* **Rust Toolchain** `>= 1.82.0` + `clang` (for compiling native `liboqs` / `pqclean` N-API addons)
-* **CUDA 12.x / Metal** *(Optional)* for hardware-accelerated batch ML-DSA signature verification
-
-### Installation
-
-```bash
-# Install the core Quantlana (QAL) framework and CLI
-npm install @quantlana/core @quantlana/web3-pq @quantlana/agent-kit
-
-# Initialize a local post-quantum validator cluster and genesis config
-npx quantlana init --ticker QAL --consensus tower-bft --sig-scheme ml-dsa-65 --slots-per-epoch 432000
-```
-
-### Bootstrapping a Post-Quantum `QAL` Transaction & Autonomous Agent
-
-```typescript
-import {
-  QuantlanaConnection,
-  PQKeypair,
-  QTransaction,
-  QuantTokenProgram,
-  SignatureScheme,
-  QUANTS_PER_QAL,
-} from '@quantlana/web3-pq';
-import { AutonomousAgent, SessionPolicy } from '@quantlana/agent-kit';
-
-async function main() {
-  // 1. Connect to a Quantlana RPC node over ML-KEM-1024 hardened transport
-  const connection = new QuantlanaConnection('[https://rpc.devnet.quantlana.network](https://rpc.devnet.quantlana.network)', {
-    commitment: 'finalized',
-    pqcTransport: 'ML-KEM-1024',
-  });
-
-  // 2. Generate a NIST FIPS 204 (ML-DSA-65) quantum-resistant keypair
-  const treasuryKeypair = await PQKeypair.generate(SignatureScheme.ML_DSA_65);
-  console.log(`PQ Address: ${treasuryKeypair.publicKey.toBase58()}`);
-  console.log(`PubKey Size: ${treasuryKeypair.publicKey.byteLength} bytes`); // 1,952 bytes
-
-  // 3. Construct a Witness-Segregated Transaction (QTx-v2) funded in QAL
-  const tx = new QTransaction({
-    feePayer: treasuryKeypair.publicKey,
-    recentBlockhash: (await connection.getLatestBlockhash()).blockhash,
-    witnessSegregation: true,
-  }).add(
-    QuantTokenProgram.createMintInstruction({
-      decimals: 9,
-      mintAuthority: treasuryKeypair.publicKey,
-      freezeAuthority: treasuryKeypair.publicKey,
-      quantumAuditHook: true,
-    })
-  );
-
-  // 4. Sign with deterministic hedged ML-DSA-65 and broadcast
-  await tx.sign([treasuryKeypair]);
-  const txSig = await connection.sendRawQTransaction(tx.serialize());
-  console.log(`Finalized QTx Hash: ${txSig}`);  // 5. Bind an Autonomous AI Agent with bounded QAL post-quantum session keys const agent = new AutonomousAgent({ connection, rootAuthority: treasuryKeypair, sessionScheme: SignatureScheme.ML_DSA_44, // Low-latency ephemeral key policy: SessionPolicy.strict({ maxQuantsPerEpoch: 5n * QUANTS_PER_QAL, // 5 QAL spend cap per epoch allowedPrograms: [QuantTokenProgram.programId], requireAttestationProof: true, }), });  await agent.executeIntent('Rebalance QAL liquidity pool threshold when volatility > 3.5\%'); }  main().catch(console.error); ```  ---  ## ✦ Monorepo Package Matrix ✦  \vert{} Package \vert{} Description \vert{} \vert{} :--- \vert{} :--- \vert{} \vert{} `@quantlana/core` \vert{} Native N-API bindings for NIST ML-DSA, SLH-DSA, ML-KEM, and SIMD NTT polynomial math. \vert{} \vert{} `@quantlana/web3-pq` \vert{} Drop-in replacement for `@solana/web3.js` supporting `QTx-v2` witness segregation, `QAL` transfers, and `VerifierID` accounts. |
-| `@quantlana/validator-cli` | Node.js orchestrator for localnet/devnet fork genesis generation, Turbine shred tuning, and Geyser streams. |
-| `@quantlana/agent-kit` | Deterministic agent execution runtime with scoped PQC session keys and verifiable inference hooks. |
-| `@quantlana/token-pq` | Quantum-hardened fungible/NFT primitives, threshold multisigs, and FRI-STARK confidential transfer proofs. |
+| Component | Development Stage |
+|---|---|
+| Core Fork Engine | Development |
+| Blockchain Scanner | Development |
+| PQC Integration | Development |
+| State Preservation Engine | Development |
+| Wallet Migration Engine | Development |
+| Bitcoin Adapter | Integration |
+| Ethereum Adapter | Integration |
+| Solana Adapter | Integration |
+| Multi-Chain Orchestration | Expansion |
+| Validation Framework | Continuous |
 
 ---
 
-## ✦ Benchmarks (ML-DSA-65 vs. Legacy Ed25519) ✦
+## 📚 Cryptographic Standards
 
-Tested on a 32-core AMD EPYC 9354P + NVIDIA L40S validator node (`QTx-v2` witness-segregated pipeline):
+Qork integrates with established cryptographic standards and research:
 
-* **Signature Verification Throughput:** `142,000 sigs/sec` (GPU-batched NTT) / `38,500 sigs/sec` (CPU AVX-512)
-* **Block Propagation Latency (Turbine + ML-KEM-1024):** `118 ms` global p95
-* **Deterministic Finality (Tower BFT):** `~420 ms` (1 slot confirmation + optimistic witness root)
-* **Sustained Network TPS:** `48,000+ TPS` under parallel Sealevel account contention
-
----
-
-## ✦ Security & Cryptographic Audit Status ✦
-
-* **FIPS 203 / 204 / 205 Compliance:** All lattice and hash-based primitives track final NIST Post-Quantum Cryptography standards with constant-time side-channel hardened implementations.
-* **Memory Zeroization:** Secret key material (`sk` polynomial vectors and seed entropy) is allocated outside the V8 heap in locked C++ buffers (`mlock`) and explicitly zeroized via `OPENSSL_cleanse` upon drop.
+- [NIST Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography)
+- [FIPS 203 — ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
+- [FIPS 204 — ML-DSA](https://csrc.nist.gov/pubs/fips/204/final)
+- [FIPS 205 — SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
+- [FIPS 202 — SHA-3](https://csrc.nist.gov/pubs/fips/202/final)
 
 ---
 
-## ✦ License ✦
+## ⚛️ The Qork Mission
 
-Distributed under the **Apache-2.0 License**. Built by **Gryphon-EDM**.
+Cryptocurrency was built on cryptography.
+
+Its future depends on cryptography that can withstand the next generation of computing.
+
+Qork provides the infrastructure to transform the blockchain ecosystem without abandoning the technology, economic systems, and networks that already exist.
+
+Every chain has its own architecture. Every ecosystem has its own requirements. But the quantum threat is shared.
+
+**Qork makes quantum-resistant blockchain migration a unified engineering process.**
+
+One engine. Multiple chains. A new cryptographic foundation.
+
+<p align="center">
+  <b>QORK — THE QUANTUM FORK</b>
+  <br/>
+  <i>Fork the past. Secure the future.</i>
+</p>
+
+---
+
+<p align="center">
+  <sub>QORK | UNIVERSAL POST-QUANTUM BLOCKCHAIN INFRASTRUCTURE</sub>
+</p>
