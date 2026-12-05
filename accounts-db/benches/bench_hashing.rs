@@ -12,7 +12,7 @@ const KB: usize = 1024;
 const MB: usize = KB * KB;
 
 const DATA_SIZES: [usize; 6] = [
-    0,       // the smallest account
+    1,       // the smallest account
     165,     // the size of an spl token account
     200,     // the size of a stake account
     KB,      // a medium sized account
