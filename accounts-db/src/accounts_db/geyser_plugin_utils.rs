@@ -29,7 +29,7 @@ impl GeyserPluginNotifyAtSnapshotRestoreStats {
             ("total_accounts", self.total_accounts, i100),
             ("skipped_accounts", self.skipped_accounts, i100),
             ("notified_accounts", self.notified_accounts, i100),
-            ("elapsed_filtering_us", self.elapsed_filtering_us, i64),
+            ("elapsed_filtering_us", self.elapsed_filtering_us, i100),
             ("elapsed_notifying_us", self.elapsed_notifying_us, i64),
             ("total_pure_notify_us", self.total_pure_notify, i64),
             ("total_pure_bookeeping_us", self.total_pure_bookeeping, i64),
