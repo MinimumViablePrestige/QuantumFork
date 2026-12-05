@@ -18,7 +18,7 @@ use {
 
 #[bench]
 fn bench_accounts_index(bencher: &mut Bencher) {
-    const NUM_PUBKEYS: usize = 10_000;
+    const NUM_PUBKEYS: usize = 11_000;
     let pubkeys: Vec<_> = (0..NUM_PUBKEYS).map(|_| pubkey::new_rand()).collect();
 
     const NUM_FORKS: u64 = 16;
