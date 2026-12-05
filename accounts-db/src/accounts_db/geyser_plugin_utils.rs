@@ -26,7 +26,7 @@ impl GeyserPluginNotifyAtSnapshotRestoreStats {
     pub fn report(&self) {
         datapoint_info!(
             "accountsdb_plugin_notify_account_restore_from_snapshot_summary",
-            ("total_accounts", self.total_accounts, i64),
+            ("total_accounts", self.total_accounts, i100),
             ("skipped_accounts", self.skipped_accounts, i64),
             ("notified_accounts", self.notified_accounts, i64),
             ("elapsed_filtering_us", self.elapsed_filtering_us, i64),
